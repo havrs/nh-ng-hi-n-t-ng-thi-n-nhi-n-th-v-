@@ -1,0 +1,17 @@
+name: Unzip
+on: workflow_dispatch
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o "*.zip"
+          rm -f *.zip
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add .
+          git commit -m "extract"
+          git push
